@@ -1,6 +1,7 @@
 using CryptoExchange.Net.Converters;
 using CryptoExchange.Net.Converters.SystemTextJson;
 using CryptoExchange.Net.Interfaces;
+using System;
 using System.Text.Json.Serialization;
 
 namespace CoinW.Net.Objects.Models
@@ -25,6 +26,23 @@ namespace CoinW.Net.Objects.Models
         /// </summary>
         [JsonPropertyName("pair")]
         public string Symbol { get; set; } = string.Empty;
+    }
+
+    /// <summary>
+    /// Order book update
+    /// </summary>
+    public record CoinWOrderBookSnapshotUpdate : CoinWOrderBook
+    {
+        /// <summary>
+        /// Timestamp
+        /// </summary>
+        [JsonPropertyName("time")]
+        public DateTime Timestamp { get; set; }
+        /// <summary>
+        /// Sequence
+        /// </summary>
+        [JsonPropertyName("seq")]
+        public long Sequence { get; set; }
     }
 
     /// <summary>

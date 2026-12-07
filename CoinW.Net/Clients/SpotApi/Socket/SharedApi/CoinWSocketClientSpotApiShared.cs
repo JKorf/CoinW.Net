@@ -41,7 +41,8 @@ namespace CoinW.Net.Clients.SpotApi
                 SubscribeTickerOptions,
                 SubscribeAllTickersOptions,
                 SubscribeTradeOptions,
-                SubscribeSpotOrderOptions
+                SubscribeSpotOrderOptions,
+                SubscribeIncrementalOrderBookOptions
                 );
         }
 

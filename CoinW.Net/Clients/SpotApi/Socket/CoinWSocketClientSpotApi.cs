@@ -140,24 +140,27 @@ namespace CoinW.Net.Clients.SpotApi
         }
 
         /// <inheritdoc />
-        public async Task<WebSocketResult<UpdateSubscription>> SubscribeToPartialOrderBookUpdatesAsync(string symbol, Action<DataEvent<CoinWOrderBook>> onMessage, CancellationToken ct = default)
+        public async Task<WebSocketResult<UpdateSubscription>> SubscribeToPartialOrderBookUpdatesAsync(string symbol, Action<DataEvent<CoinWOrderBookSnapshotUpdate>> onMessage, CancellationToken ct = default)
         {
             var result = await CoinWUtils.GetSymbolIdFromNameAsync(_restClient, symbol).ConfigureAwait(false);
             if (!result.Success)
                 return WebSocketResult.Fail<UpdateSubscription>(Exchange, result.Error);
 
-            var internalHandler = new Action<DateTime, string?, CoinWOrderBook, long>((receiveTime, originalData, data, seq) =>
+            var internalHandler = new Action<DateTime, string?, CoinWOrderBookSnapshotUpdate, long>((receiveTime, originalData, data, seq) =>
             {
+                UpdateTimeOffset(data.Timestamp);
+
                 onMessage(
-                    new DataEvent<CoinWOrderBook>(CoinWExchange.ExchangeName, data, receiveTime, originalData)
+                    new DataEvent<CoinWOrderBookSnapshotUpdate>(CoinWExchange.ExchangeName, data, receiveTime, originalData)
                         .WithUpdateType(SocketUpdateType.Update)
                         .WithSymbol(symbol)
                         .WithStreamId("depth_snapshot")
+                        .WithDataTimestamp(data.Timestamp, GetTimeOffset())
                         .WithSequenceNumber(seq)
                     );
             });
 
-            var subscription = new CoinWWrappedSubscription<CoinWOrderBook>(_logger, "depth_snapshot", result.Data.ToString(), null, internalHandler, false);
+            var subscription = new CoinWWrappedSubscription<CoinWOrderBookSnapshotUpdate>(_logger, "depth_snapshot", result.Data.ToString(), null, internalHandler, false);
             return await SubscribeAsync(subscription, ct).ConfigureAwait(false);
         }
 

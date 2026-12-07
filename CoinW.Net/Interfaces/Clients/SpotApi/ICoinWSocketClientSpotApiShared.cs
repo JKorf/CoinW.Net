@@ -28,7 +28,8 @@ namespace CoinW.Net.Interfaces.Clients.SpotApi
         ISubscribeTickerSocket,
         ISubscribeAllTickersSocket,
         ISubscribeTradesSocket,
-        ISubscribeSpotOrdersSocket
+        ISubscribeSpotOrdersSocket,
+        ISubscribeIncrementalOrderBookSocket
     {
     }
 }

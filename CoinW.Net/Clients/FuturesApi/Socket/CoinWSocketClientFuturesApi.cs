@@ -92,11 +92,14 @@ namespace CoinW.Net.Clients.FuturesApi
         {
             var internalHandler = new Action<DateTime, string?, CoinWSocketResponse<CoinWFuturesOrderBook>>((receiveTime, originalData, data) =>
             {
+                UpdateTimeOffset(data.Data.Timestamp);
+
                 onMessage(
                     new DataEvent<CoinWFuturesOrderBook>(CoinWExchange.ExchangeName, data.Data, receiveTime, originalData)
                         .WithUpdateType(SocketUpdateType.Update)
                         .WithStreamId(data.Type)
                         .WithSymbol(data.Data.Symbol)
+                        .WithDataTimestamp(data.Data.Timestamp, GetTimeOffset())
                         .WithSequenceNumber(data.Time)
                     );
             });

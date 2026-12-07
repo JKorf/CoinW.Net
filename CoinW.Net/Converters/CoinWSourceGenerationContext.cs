@@ -74,6 +74,7 @@ namespace CoinW.Net.Converters
     [JsonSerializable(typeof(CoinWSocketResponse<CoinWFuturesBalance[]>))]
     [JsonSerializable(typeof(CoinWSocketResponse<CoinWMarginInfo[]>))]
     [JsonSerializable(typeof(CoinWSocketResponse<CoinWFuturesBalanceUpdate[]>))]
+    [JsonSerializable(typeof(CoinWSocketResponse<CoinWOrderBookSnapshotUpdate>))]
 
     [JsonSerializable(typeof(CoinWTickerUpdate))]
     [JsonSerializable(typeof(CoinWSymbolUpdate[]))]
