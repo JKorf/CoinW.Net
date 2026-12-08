@@ -47,7 +47,7 @@ namespace CoinW.Net.UnitTests
             await tester.ValidateAsync<CoinWTickerUpdate>((client, handler) => client.SpotApi.SubscribeToTickerUpdatesAsync("UnitTest", handler), "Ticker", nestedJsonProperty: "data");
             await tester.ValidateAsync<CoinWSymbolUpdate[]>((client, handler) => client.SpotApi.SubscribeToAllTickerUpdatesAsync(handler), "AllTicker", nestedJsonProperty: "data");
             await tester.ValidateAsync<CoinWOrderBookUpdate>((client, handler) => client.SpotApi.SubscribeToOrderBookUpdatesAsync("UnitTest", handler), "Book", nestedJsonProperty: "data");
-            await tester.ValidateAsync<CoinWOrderBook>((client, handler) => client.SpotApi.SubscribeToPartialOrderBookUpdatesAsync("UnitTest", handler), "PartialBook", nestedJsonProperty: "data");
+            await tester.ValidateAsync<CoinWOrderBookSnapshotUpdate>((client, handler) => client.SpotApi.SubscribeToPartialOrderBookUpdatesAsync("UnitTest", handler), "PartialBook", nestedJsonProperty: "data");
             await tester.ValidateAsync<CoinWKlineUpdate>((client, handler) => client.SpotApi.SubscribeToKlineUpdatesAsync("UnitTest", Enums.KlineIntervalStream.OneDay, handler), "Kline", nestedJsonProperty: "data");
             await tester.ValidateAsync<CoinWTradeUpdate[]>((client, handler) => client.SpotApi.SubscribeToTradeUpdatesAsync("UnitTest", handler), "Trades", nestedJsonProperty: "data");
             await tester.ValidateAsync<CoinWBalanceUpdate>((client, handler) => client.SpotApi.SubscribeToBalanceUpdatesAsync(handler), "Balance", nestedJsonProperty: "data", ignoreProperties: ["type", "account"]);
