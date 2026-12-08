@@ -25,9 +25,12 @@ namespace CoinW.Net.Clients.SpotApi
                 return WebSocketResult.Fail<UpdateSubscription>(_exchangeName, validationError);
 
             var symbol = request.Symbol!.GetSymbol(FormatSymbol);
-            var result = await _api.SubscribeToPartialOrderBookUpdatesAsync(symbol, update => handler(
-                update.ToType(
-                    new SharedOrderBook(SharedQuantityType.BaseAsset, null, update.Data.Asks, update.Data.Bids))), ct).ConfigureAwait(false);
+            var result = await _api.SubscribeToPartialOrderBookUpdatesAsync(symbol, update =>
+            {
+                handler(
+                    update.ToType(
+                        new SharedOrderBook(SharedQuantityType.BaseAsset, null, update.Data.Asks, update.Data.Bids)));
+            }, ct).ConfigureAwait(false);
 
             return result;
         }

@@ -148,14 +148,11 @@ namespace CoinW.Net.Clients.SpotApi
 
             var internalHandler = new Action<DateTime, string?, CoinWOrderBookSnapshotUpdate, long>((receiveTime, originalData, data, seq) =>
             {
-                UpdateTimeOffset(data.Timestamp);
-
                 onMessage(
                     new DataEvent<CoinWOrderBookSnapshotUpdate>(CoinWExchange.ExchangeName, data, receiveTime, originalData)
                         .WithUpdateType(SocketUpdateType.Update)
                         .WithSymbol(symbol)
                         .WithStreamId("depth_snapshot")
-                        .WithDataTimestamp(data.Timestamp, GetTimeOffset())
                         .WithSequenceNumber(seq)
                     );
             });
