@@ -24,7 +24,7 @@ namespace CoinW.Net.Clients.FuturesApi
     internal partial class CoinWRestClientFuturesApi : RestApiClient<CoinWEnvironment, CoinWFuturesAuthenticationProvider, CoinWCredentials>, ICoinWRestClientFuturesApi
     {
         #region fields 
-        private readonly CoinWRestClientFuturesSharedApi _sharedApi;
+        private readonly Lazy<CoinWRestClientFuturesSharedApi> _sharedApi;
 
         protected override IRestMessageHandler MessageHandler => new CoinWRestMessageHandler(CoinWErrors.FuturesErrors);
         internal static ErrorMapping RestErrorMapping => CoinWErrors.FuturesErrors;
@@ -49,7 +49,7 @@ namespace CoinW.Net.Clients.FuturesApi
             ExchangeData = new CoinWRestClientFuturesApiExchangeData(_logger, this);
             Trading = new CoinWRestClientFuturesApiTrading(_logger, this);
 
-            _sharedApi = new CoinWRestClientFuturesSharedApi(this);
+            _sharedApi = new(() => new CoinWRestClientFuturesSharedApi(this));
         }
         #endregion
 
@@ -88,9 +88,9 @@ namespace CoinW.Net.Clients.FuturesApi
             => CoinWExchange.FormatSymbol(baseAsset, quoteAsset, tradingMode, deliverDate);
 
         /// <inheritdoc />
-        public ICoinWRestClientFuturesApiShared SharedClient => _sharedApi;
+        public ICoinWRestClientFuturesApiShared SharedClient => _sharedApi.Value;
         /// <inheritdoc />
-        public ICoinWRestClientFuturesSharedApi SharedApi => _sharedApi;
+        public ICoinWRestClientFuturesSharedApi SharedApi => _sharedApi.Value;
 
     }
 }

@@ -25,7 +25,7 @@ namespace CoinW.Net.Clients.SpotApi
     internal partial class CoinWRestClientSpotApi : RestApiClient<CoinWEnvironment, CoinWSpotAuthenticationProvider, CoinWCredentials>, ICoinWRestClientSpotApi
     {
         #region fields 
-        private readonly CoinWRestClientSpotSharedApi _sharedApi;
+        private readonly Lazy<CoinWRestClientSpotSharedApi> _sharedApi;
 
         protected override ErrorMapping ErrorMapping => CoinWErrors.SpotErrors;
 
@@ -55,7 +55,7 @@ namespace CoinW.Net.Clients.SpotApi
             ExchangeData = new CoinWRestClientSpotApiExchangeData(_logger, this);
             Trading = new CoinWRestClientSpotApiTrading(_logger, this);
 
-            _sharedApi = new CoinWRestClientSpotSharedApi(this);
+            _sharedApi = new(() => new CoinWRestClientSpotSharedApi(this));
 
             RequestBodyEmptyContent = "";
             ParameterPositions[HttpMethod.Post] = HttpMethodParameterPosition.InUri;
@@ -103,9 +103,9 @@ namespace CoinW.Net.Clients.SpotApi
             => CoinWExchange.FormatSymbol(baseAsset, quoteAsset, tradingMode, deliverDate);
 
         /// <inheritdoc />
-        public ICoinWRestClientSpotApiShared SharedClient => _sharedApi;
+        public ICoinWRestClientSpotApiShared SharedClient => _sharedApi.Value;
         /// <inheritdoc />
-        public ICoinWRestClientSpotSharedApi SharedApi => _sharedApi;
+        public ICoinWRestClientSpotSharedApi SharedApi => _sharedApi.Value;
 
     }
 }

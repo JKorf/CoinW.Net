@@ -34,7 +34,7 @@ namespace CoinW.Net.Clients.SpotApi
     internal partial class CoinWSocketClientSpotApi : SocketApiClient<CoinWEnvironment, CoinWSpotAuthenticationProvider, CoinWCredentials>, ICoinWSocketClientSpotApi
     {
         #region fields
-        private readonly CoinWSocketClientSpotSharedApi _sharedApi;
+        private readonly Lazy<CoinWSocketClientSpotSharedApi> _sharedApi;
 
         private ICoinWRestClient _restClient;
         #endregion
@@ -53,7 +53,7 @@ namespace CoinW.Net.Clients.SpotApi
                 opts.Proxy = options.Proxy;
             });
 
-            _sharedApi = new CoinWSocketClientSpotSharedApi(this);
+            _sharedApi = new(() => new CoinWSocketClientSpotSharedApi(this));
 
             RegisterPeriodicQuery(
                 "ping",
@@ -245,9 +245,9 @@ namespace CoinW.Net.Clients.SpotApi
         }
 
         /// <inheritdoc />
-        public ICoinWSocketClientSpotApiShared SharedClient => _sharedApi;
+        public ICoinWSocketClientSpotApiShared SharedClient => _sharedApi.Value;
         /// <inheritdoc />
-        public ICoinWSocketClientSpotSharedApi SharedApi => _sharedApi;
+        public ICoinWSocketClientSpotSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         public override string FormatSymbol(string baseAsset, string quoteAsset, TradingMode tradingMode, DateTime? deliverDate = null)
